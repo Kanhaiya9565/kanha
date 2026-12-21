@@ -30,7 +30,7 @@ export default function Layout({ children }) {
                 j.async=true;
                 j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
                 f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-TSZLT335');
+              })(window,document,'script','dataLayer','GTM-M3CPT7FP');
             `
           }}
         />
