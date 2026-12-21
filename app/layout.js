@@ -14,4 +14,4 @@ export const metadata = {
 export default function Layout({ children }) {
   return <html lang="hi-Latn"><body><main>{children}</main></body></html>;
 }
-
+'
