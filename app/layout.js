@@ -4,6 +4,8 @@ import './home.css';
 import './blog-theme.css';
 import './admin.css';
 import site from '../site.json';
+import Script from 'next/script';
+
 
 export const metadata = {
   ...(site.siteUrl ? { metadataBase: new URL(site.siteUrl) } : {}),
@@ -12,6 +14,40 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return <html lang="hi-Latn"><body><main>{children}</main></body></html>;
+  return (
+    <html lang="hi-Latn">
+      <head>
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){
+                w[l]=w[l]||[];
+                w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-TSZLT335');
+            `
+          }}
+        />
+      </head>
+      <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TSZLT335"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        <main>{children}</main>
+      </body>
+    </html>
+  );
+}
 }
 '
